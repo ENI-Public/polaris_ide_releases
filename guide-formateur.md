@@ -269,6 +269,15 @@ l'envoi vers l'école qui attend.
 Un cours ENI, c'est **un seul fichier** `.adoc`. Tout le cours est dedans : modules, slides,
 travaux pratiques, démonstrations, notes orateur.
 
+### Vous travaillez aussi dans VS Code ?
+
+Quand vous revenez dans Polaris, il relit le cours et ses fichiers (images, fichiers inclus) :
+ce que vous avez changé ailleurs apparaît tout seul, et un seul `Ctrl+Z` annule ce
+rechargement. Si vous aviez aussi modifié le cours dans Polaris sans enregistrer, Polaris
+réunit les deux versions quand elles ne touchent pas les mêmes lignes. Si elles touchent les
+mêmes lignes, un bandeau vous demande laquelle garder ; tant que vous n'avez pas choisi,
+**Enregistrer** n'écrit rien, pour ne pas effacer le travail fait dans l'autre logiciel.
+
 ### Si le code AsciiDoc vous gêne : l'affichage confortable
 
 Un cours en AsciiDoc contient des signes qui servent à la mise en forme : `===` devant un
@@ -974,6 +983,14 @@ cochez **Vérifie le rendu**, une image de l'état final de chaque étape. Ces d
 longues que les autres, et consomment davantage : comptez quelques interactions premium par
 animation.
 
+**Avec une autre IA que Copilot, les mêmes règles valent, chez ce fournisseur** — avec deux
+différences, toutes deux à la baisse. Le cours n'est **plus du tout envoyé à Copilot**. Et
+**Proposer la suite** n'envoie plus le cours entier : seulement **le plan** (les titres) et
+**le module** où se trouve votre curseur.
+
+**La discussion n'envoie que votre question et ce que vous y joignez.** Joindre « Cours entier »
+envoie tout le fichier, corrigés de TP compris : le bouton le dit par sa taille.
+
 > **Vous préférez ne rien envoyer du tout ?** Laissez Copilot désactivé, ou désactivez-le
 > depuis **Réglages → Autocomplétion Copilot…**. Tout le reste de Polaris — l'aperçu, le
 > correcteur, le contrôle du formalisme, Git — fonctionne à l'identique et reste sur votre
@@ -985,6 +1002,44 @@ Ces demandes utilisent votre abonnement GitHub Copilot : il n'y a rien de plus �
 
 > **Vous fermez le panneau pendant qu'il travaille ?** La demande est réellement interrompue.
 > Rien ne continue à tourner dans votre dos.
+
+### Choisir le modèle de Copilot
+
+Dans **Réglages → Autocomplétion Copilot…**, une liste propose les modèles ouverts à votre
+compte. Laissez « Laisser Polaris choisir » si vous n'avez pas de préférence. Ce choix vaut
+pour les demandes dirigées, le message de publication, le panneau MCO et le Studio ; la suite
+au curseur, elle, reste choisie par GitHub.
+
+### Utiliser une autre IA que Copilot
+
+**Réglages → Assistant IA…** permet de remplacer Copilot par **Anthropic (Claude)**,
+**Mistral** ou **OpenAI** — ou, plus tard, par le serveur de l'école, à l'adresse que
+l'ingénierie pédagogique vous donnera. L'IA choisie sert alors **à tout** : suite au
+curseur, découpe, notes orateur, message de publication, MCO, compte rendu, Studio, discussion.
+
+1. Choisissez le fournisseur.
+2. Collez votre **clé d'API** et cliquez sur **Enregistrer la clé**. Elle est rangée dans le
+   gestionnaire d'identifiants de votre système, comme vos mots de passe — jamais dans le
+   cours, jamais dans un fichier de Polaris — et ne s'affiche plus.
+3. Cliquez sur **Vérifier** : Polaris teste la clé et liste les modèles. Choisissez-en un.
+
+⚠️ **Ces demandes sont facturées sur votre compte chez ce fournisseur**, et non plus comprises
+dans un abonnement Copilot. La discussion affiche sous chaque réponse ce qu'elle a consommé.
+
+### Discuter avec l'IA
+
+L'onglet **Discussion**, en haut de la colonne de l'aperçu, permet de parler d'un sujet, d'une
+progression pédagogique, d'un exercice. **Rien de votre cours ne part tant que vous ne le
+joignez pas** : les boutons **Slide**, **Sélection**, **Module** et **Cours entier** ajoutent le
+passage au-dessus du champ, avec sa taille, et vous pouvez le retirer avant d'envoyer
+(`Ctrl+Entrée`).
+
+Sous un bloc de code proposé, **Insérer dans le cours…** ouvre le même panneau de vérification
+que les autres propositions : rien ne s'écrit sans votre accord, un `Ctrl+Z` l'annule.
+
+La discussion est **gardée sur votre poste, une par cours**, et n'est jamais publiée avec le
+cours. **Nouvelle discussion** fait repartir l'IA de zéro ; **Effacer** supprime l'historique de
+ce cours.
 
 ---
 
