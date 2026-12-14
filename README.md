@@ -52,9 +52,10 @@ Récupérer un cours de l'école se fait aussi en un clic.
 </td>
 <td valign="top">
 
-### 🤖 Copilot à vos côtés, jamais à votre place
+### 🤖 L'IA à vos côtés, jamais à votre place
 Proposer la suite d'un cours, **découper une slide trop chargée**, **rédiger les notes
-orateur**, suggérer le message de publication. Chaque proposition se lit avant d'être
+orateur**, suggérer le message de publication, **discuter d'un sujet**. Copilot par défaut,
+ou **Claude, Mistral, OpenAI** avec votre clé. Chaque proposition se lit avant d'être
 acceptée : **rien n'est écrit sans votre accord**.
 
 </td>

@@ -12,8 +12,14 @@ même façon pendant que vous écrivez.
 
 ## L'écrire
 
-Le template **Diagramme Mermaid** (menu **Templates ENI**, ou tapez `eni-mermaid`) pose la
-forme attendue :
+Le bouton **Diagramme…** (groupe **Insérer** de la barre d'outils, ou `Ctrl+K`) ouvre une
+fenêtre avec un aperçu en direct. Elle demande le type et le code (un exemple du type
+choisi), les couleurs (thème ENI, couleur du cursus ou niveaux de gris), le titre, le texte
+alternatif et le nom. Avec un assistant IA activé, on peut aussi **décrire le diagramme en une
+phrase** : l'assistant propose le code, un titre et un texte alternatif — obligatoire, sans
+quoi sa proposition est refusée —, à utiliser, retoucher ou écarter. Le curseur dans un
+diagramme existant, le même bouton le modifie (titre, texte alternatif, nom, couleurs). Au clavier, le template **Diagramme Mermaid** (menu
+**Templates ENI**, ou tapez `eni-mermaid`) pose la même forme :
 
 ```
 .Chaîne de valeur des Jardins de Garance

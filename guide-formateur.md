@@ -18,7 +18,7 @@ travailler.
 4. [Ce que Polaris vérifie pour vous](#4-ce-que-polaris-vérifie-pour-vous)
 5. [Publier son travail](#5-publier-son-travail)
 6. [Régler son confort de lecture](#6-régler-son-confort-de-lecture)
-7. [Se faire aider par Copilot](#7-se-faire-aider-par-copilot)
+7. [Se faire aider par l'IA](#7-se-faire-aider-par-lia)
 8. [Tout se fait au clavier](#8-tout-se-fait-au-clavier)
 9. [Quand ça coince](#9-quand-ça-coince)
 10. [Ce que Polaris ne sait pas encore faire](#10-ce-que-polaris-ne-sait-pas-encore-faire)
@@ -64,9 +64,29 @@ d'installer les « outils de ligne de commande », acceptez.
 
 **Sous Linux** : installez Git avec le gestionnaire de paquets de votre distribution. ⚠️ **Git
 n'y retient pas vos identifiants par défaut** : il faut lui ajouter un gestionnaire
-d'identifiants, par exemple [Git Credential Manager](https://github.com/git-ecosystem/git-credential-manager).
-Sans lui, Polaris ne pourra pas se connecter à GitHub. Demandez à votre référent si vous ne
-savez pas le faire.
+d'identifiants. Sans lui, Polaris ne pourra pas se connecter à GitHub. Deux façons de faire :
+
+- **Git Credential Manager** (recommandé) : installez-le depuis
+  [sa page de téléchargement](https://github.com/git-ecosystem/git-credential-manager/releases)
+  (paquet `.deb` ou archive), puis tapez dans un terminal :
+  ```
+  git-credential-manager configure
+  git config --global credential.credentialStore secretservice
+  ```
+  La connexion se fait ensuite dans votre navigateur, comme sous Windows.
+- **Le trousseau du système (libsecret)**, sous Fedora par exemple :
+  ```
+  sudo dnf install git-credential-libsecret
+  git config --global credential.helper libsecret
+  ```
+  À la première connexion, Git demande votre identifiant GitHub puis, **à la place du mot de
+  passe, un jeton d'accès personnel** (GitHub n'accepte plus les mots de passe). Créez-le dans
+  GitHub, **Settings → Developer settings → Personal access tokens**, avec un accès en lecture
+  et écriture au contenu des dépôts. Un jeton « fine-grained » doit en plus viser
+  l'organisation des cours, qui peut demander à l'approuver : en cas de refus (erreur 403),
+  voyez avec votre référent.
+
+Demandez à votre référent si vous ne savez pas le faire.
 
 ### 3. Se connecter à GitHub, une première fois
 
@@ -81,6 +101,14 @@ téléchargeant un cours en ligne de commande :
 4. Le cours se télécharge. **C'est terminé** : votre connexion est retenue, et Polaris la
    réutilisera pour tout le reste. Vous pouvez ouvrir ce cours dans Polaris par l'onglet **Sur
    mon poste**, ou le supprimer et le reprendre depuis **Cours de l'école**.
+
+> **Vous travaillez avec une clé SSH ?** Elle ne suffit pas à Polaris : il ne passe que par
+> `https://` et n'utilise pas les clés SSH. Un cours que vous avez téléchargé en SSH (adresse
+> `git@github.com:…`) s'ouvre et se publie quand même, par l'adresse `https://` équivalente,
+> sans rien changer à sa configuration — mais il faut que votre poste ait aussi une connexion
+> `https://` enregistrée. Si ce n'est pas le cas, tapez une fois dans un terminal
+> `git credential-manager github login` et connectez-vous dans la fenêtre qui s'ouvre. Votre clé
+> SSH continue de servir à vos autres outils.
 
 > **Pour vérifier que tout est en place** : dans Polaris, **Réglages ⚙ → Compte GitHub**,
 > **Choisir…** (ou **Changer…**), tapez le nom de votre compte, puis **Vérifier**. Polaris
@@ -103,7 +131,9 @@ date de la dernière ouverture. Un clic suffit pour y revenir.
 
 Si vous avez déplacé ou supprimé le dossier d'un cours, il reste affiché en grisé, avec une
 croix pour le retirer de la liste. **Le retirer ne supprime rien sur votre disque** : cela ne
-fait que nettoyer la liste.
+fait que nettoyer la liste. Pour retrouver un cours retiré, cliquez-le dans **Cours de
+l'école** : Polaris rouvre la copie déjà présente sur votre poste au lieu de la télécharger
+de nouveau.
 
 ### Prendre un cours de l'école
 
@@ -330,7 +360,7 @@ comme un ruban Word :
 | **Texte** | gras, italique, code |
 | **Titres** | module, slide standard, sous-section |
 | **Listes** | à puces, numérotée |
-| **Insérer** | bloc de code, texte littéral, lien, image, tableau |
+| **Insérer** | bloc de code, texte littéral, colonne, lien, image, tableau, diagramme, animation |
 | **Encadrés** | note, astuce, important, avertissement |
 | **Copilot** | proposer la suite, découper une slide, rédiger les notes orateur |
 
@@ -360,9 +390,9 @@ Après insertion, appuyez sur **Tab** pour passer d'un emplacement à remplir au
 
 > **Au centre de la barre**, deux groupes nommés **Recherche** et **Palette** : le premier
 > ouvre la recherche par périmètre (section 4), le second la palette de commandes. À droite,
-> le groupe **Affichage** réunit le choix de vue et le repli de l'aperçu.
+> le groupe **Affichage** réunit le choix de vue, le repli de l'aperçu et son ouverture dans une fenêtre à part.
 
-### Deux raccourcis qui font gagner du temps
+### Des raccourcis qui font gagner du temps
 
 - **`Ctrl+K`** ouvre une barre de recherche unique : tapez trois lettres et vous trouvez une
   syntaxe, un template, ou **une slide de votre cours** pour y aller directement. C'est le
@@ -370,6 +400,17 @@ Après insertion, appuyez sur **Tab** pour passer d'un emplacement à remplir au
 - **`Ctrl+Espace`** propose des complétions à l'endroit du curseur : les rôles de slide
   (`[.standard-slide]`, `[.tp-slide]`…), les langages de coloration, les métadonnées du cours.
   Elles apparaissent aussi toutes seules en tapant. **Entrée** accepte.
+- **`Ctrl+B`**, **`Ctrl+I`** et **`Ctrl+Alt+C`** mettent la sélection en **gras**, en
+  *italique* ou en `code` (`Cmd` à la place de `Ctrl` sur Mac). Refaites le même geste pour
+  **retirer** la mise en forme : sélectionnez `mot` dans `*mot*`, ou `*mot*` en entier, puis
+  `Ctrl+B`. Les boutons du groupe *Texte* font la même chose.
+- **Taper un symbole sur une sélection l'entoure au lieu de la remplacer** : `*`, `_` et
+  `` ` `` la mettent en forme comme ci-dessus, `(`, `[` et `{` l'encadrent. Sans sélection, la
+  frappe est normale.
+
+> Au milieu d'un mot (`Java` dans `JavaScript`), Polaris écrit `**Java**Script` et non
+> `*Java*Script` : AsciiDoc n'applique la forme simple qu'à un mot entier, et l'afficherait
+> telle quelle, astérisques compris.
 
 ### Ce que Polaris écrit pour vous
 
@@ -380,6 +421,11 @@ Après insertion, appuyez sur **Tab** pour passer d'un emplacement à remplir au
   la slide n'aurait pas de gabarit. Si la ligne du dessus annonce déjà un type — un TP, une
   démo — Polaris le laisse tel quel. Pour les deux autres types, passez par les templates
   `eni-tp` et `eni-demo`, qui apportent en plus l'énoncé ou le déroulé.
+- **Votre sélection, à l'intérieur du bloc.** Sélectionnez des lignes de code puis cliquez
+  sur **Bloc de code** : elles se retrouvent **dans** le bloc, et le nom du langage (`bash`)
+  est sélectionné pour que vous le remplaciez. Même chose pour le bloc littéral, les notes
+  orateur et les encadrés (`NOTE: votre texte`). Un bouton qui n'a pas de place pour du
+  contenu, comme une image, s'insère **après** la sélection, sans l'effacer.
 - **Le numéro d'image.** Le bouton d'ajout d'image copie votre fichier dans
   `assets/images/` et lui donne le numéro suivant, de dix en dix (10, 20, 30…). Les valeurs
   intermédiaires restent libres pour insérer une image plus tard sans tout renuméroter.
@@ -438,15 +484,99 @@ Chaque langage a sa page dans le dossier **[Langages](langages/README.md)** : co
 l'écrire, ce qui est reconnu, ce que deviendra votre bloc dans les slides et les PDF. Ce guide
 n'en garde que l'essentiel.
 
-- **Du code** s'écrit `[source,python]` (ou `bash`, `java`…), puis le code entre deux lignes
-  `----` : template `eni-code`. Écrivez le nom complet du langage — `javascript`, pas `js` —,
-  sinon le bloc sort sans coloration ; Polaris vous le signale en jaune.
-  → [La liste des langages colorés](langages/README.md#les-langages-colorés)
-- **Du pseudo-code** d'algorithmique s'écrit `[source,pseudo]`, coloré aux couleurs de
-  l'école dans l'aperçu, les slides et les PDF.
-  → [Pseudo-code ENI](langages/pseudo-code.md)
-- **Un diagramme** s'écrit en texte avec Mermaid, et il est dessiné. Voir ci-dessous.
-  → [Mermaid](langages/mermaid.md)
+#### Intégrer du code
+
+Tous les langages s'écrivent de la même façon : `[source,<alias>]` sur la ligne du dessus, puis
+le code entre deux lignes `----`. Le template **`eni-code`** (menu **Templates ENI**) pose le
+bloc pour vous, et `Ctrl+Espace` après `[source,` propose la liste des alias.
+
+```
+[source,python]
+----
+def moyenne(notes):
+    return sum(notes) / len(notes)
+----
+```
+
+Pour un autre langage, seul l'alias change : `[source,java]`, `[source,sql]`… Le code est
+affiché **tel quel**, rien n'y est interprété comme de l'AsciiDoc.
+
+> **Refermez toujours le bloc.** Un `----` oublié fait disparaître tout ce qui suit du support
+> publié. Polaris le signale en rouge.
+
+#### Les langages prévus et leur alias
+
+| Langage | Alias à écrire |
+|---|---|
+| Apache (configuration) | `apache` |
+| AsciiDoc | `asciidoc` |
+| Bash, shell | `bash` |
+| C | `c` |
+| C# | `csharp` |
+| C++ | `cpp` |
+| CoffeeScript | `coffeescript` |
+| CSS | `css` |
+| Dart | `dart` |
+| Diff, patch | `diff` |
+| Django (gabarits) | `django` |
+| Dockerfile | `dockerfile` |
+| Excel (formules) | `excel` |
+| Gherkin (Cucumber) | `gherkin` |
+| Go | `go` |
+| Gradle | `gradle` |
+| GraphQL | `graphql` |
+| HCL | `hcl` |
+| HTML | `html` |
+| HTTP (requêtes et réponses) | `http` |
+| INI, TOML | `ini` |
+| Java | `java` |
+| JavaScript | `javascript` |
+| JSON | `json` |
+| Kotlin | `kotlin` |
+| LaTeX | `latex` |
+| Lua | `lua` |
+| Makefile | `makefile` |
+| Markdown | `markdown` |
+| MATLAB | `matlab` |
+| Nginx (configuration) | `nginx` |
+| Objective-C | `objectivec` |
+| Perl | `perl` |
+| PHP | `php` |
+| PowerShell | `powershell` |
+| Properties (Java) | `properties` |
+| Pseudo-code ENI | `pseudo` → [Pseudo-code ENI](langages/pseudo-code.md) |
+| Python | `python` |
+| R | `r` |
+| Robot Framework | `robot` |
+| Ruby | `ruby` |
+| Rust | `rust` |
+| SCSS | `scss` |
+| Session de terminal (invite et sortie) | `shell` |
+| SQL | `sql` |
+| Swift | `swift` |
+| T-SQL (SQL Server) | `tsql` |
+| Terraform | `terraform` |
+| Texte sans coloration | `plaintext` |
+| Twig | `twig` |
+| TypeScript | `typescript` |
+| Vim script | `vim` |
+| XML | `xml` |
+| YAML | `yaml` |
+
+**Préférez l'alias du tableau.** Les abréviations courantes (`js`, `py`, `sh`, `yml`,
+`c#`…) fonctionnent aussi, dans les slides comme dans les PDF. Quelques-unes ne sont colorées que
+dans les slides (`ps1`, `kt`…) : Polaris les souligne **en jaune** et vous donne l'alias qui
+marche partout. Un langage absent du tableau est signalé de la même façon ; s'il vous manque,
+demandez-le à l'ingénierie pédagogique.
+
+> **Cinq langages ne sont pas encore colorés dans les slides** : `graphql`, `hcl`, `robot`,
+> `terraform` et `tsql`. Le bloc est publié correctement, mais en texte d'une seule couleur.
+
+Pour une sortie de console, une arborescence ou un journal, préférez le **texte littéral**
+(template `eni-literal`) : le texte entre deux lignes `....`, sans coloration.
+
+Le détail par langage (familles, cas particuliers) est dans la page
+[Langages](langages/README.md).
 
 ### Dessiner un diagramme
 
@@ -454,8 +584,47 @@ n'en garde que l'essentiel.
 
 Un schéma — étapes d'un processus, échanges entre un navigateur et un serveur, branches
 Git, répartition en camembert… — peut s'écrire en texte, avec la syntaxe **Mermaid**, au lieu
-d'être dessiné dans un autre logiciel puis collé. Le template **Diagramme Mermaid** (menu
-**Templates ENI**, ou tapez `eni-mermaid`) pose la forme attendue :
+d'être dessiné dans un autre logiciel puis collé.
+
+Le plus simple est le bouton **Diagramme…** du groupe **Insérer** (aussi dans `Ctrl+K`). La
+fenêtre montre à droite un **aperçu** du diagramme tel qu'il sera publié, redessiné à chaque
+changement. À gauche, elle vous guide en **étapes numérotées**, à suivre dans l'ordre :
+
+- **0. Faire proposer le diagramme par l'assistant** — facultatif, si un assistant IA est activé
+  dans Réglages :
+  écrivez ce que vous voulez en une phrase (« le cycle d'une requête HTTP, du navigateur à la
+  base de données, en mettant le cache en valeur »), choisissez au besoin le type, puis
+  **Proposer un diagramme**. La proposition arrive à part, avec son aperçu, son titre et son
+  **texte alternatif** : l'assistant est obligé d'en fournir un, sinon sa proposition est
+  refusée. Vous pouvez la **retoucher** en une phrase (« ajoute une étape de validation »),
+  l'**utiliser** ou l'**écarter**. L'utiliser **remplace le code de l'étape 1** (et remplit le
+  titre s'il est vide) ; le texte alternatif proposé vous attend à l'étape 3, où il se reprend par
+  son propre bouton, **Reprendre ce texte** — c'est à vous de vérifier qu'il dit juste.
+- **1. Le code du diagramme** : le **type** (organigramme, séquence, classes, états,
+  entité-association, Gantt, carte mentale, camembert, frise, branches Git) et le **code**,
+  prérempli d'un exemple du type choisi. Une ligne dit d'où vient le code — exemple à compléter,
+  proposition de l'assistant à vérifier, ou votre code ;
+- **2. Les couleurs** : **Thème ENI** (par défaut), **Couleur du cursus** (celle du `:cursus:` du
+  cours, indisponible pour `transversal`) ou **Niveaux de gris** (pour un support imprimé en
+  noir et blanc). Il n'y a pas de nuancier libre : ces trois palettes ont un contraste vérifié,
+  des couleurs choisies une à une ne l'auraient pas ;
+- **3. Le texte alternatif**, obligatoire : le bouton reste inactif tant qu'il est vide ;
+- **4. Le titre**, facultatif, **et le nom** du diagramme, proposé à partir du titre et
+  différent de ceux déjà pris dans le cours.
+
+**Pour modifier un diagramme**, placez le curseur dedans (titre, ligne `[mermaid, …]` ou
+code) et cliquez sur **Diagramme…** : la même fenêtre s'ouvre, remplie, pour changer le titre,
+les couleurs, le texte alternatif, le titre ou le nom (étapes 1 à 3). Le code du diagramme, lui,
+se modifie dans l'éditeur. L'assistant n'est proposé qu'à la création.
+
+**Mettre un élément en valeur.** Demandez-le à l'assistant (« en mettant le cache en
+valeur ») : l'élément est dessiné sur fond ambre, avec une bordure plus épaisse — il se
+distingue aussi par sa forme, pas seulement par sa couleur. À la main, ajoutez
+`:::miseEnValeur` à l'élément d'un organigramme et la ligne
+`classDef miseEnValeur fill:#fde68a,stroke:#b45309,stroke-width:3px,color:#111827`.
+
+Si vous préférez écrire au clavier, le template **Diagramme Mermaid** (menu **Templates ENI**,
+ou tapez `eni-mermaid`) pose la même forme :
 
 ```
 .Chaîne de valeur des Jardins de Garance
@@ -466,18 +635,49 @@ flowchart LR
 ----
 ```
 
+| Élément | Rôle |
+|---|---|
+| `.Chaîne de valeur…` | le titre, affiché sous le diagramme — facultatif |
+| `mermaid` | demande le **dessin** du diagramme |
+| `target=…` | un **nom propre à ce diagramme** dans le cours : lettres, chiffres et tirets |
+| `alt="…"` | le **texte alternatif**, obligatoire — voir ci-dessous |
+| entre les `----` | le diagramme, dans la syntaxe Mermaid |
+
 L'aperçu dessine le diagramme comme il apparaîtra dans les slides et les PDF, aux couleurs de
-l'école.
+l'école ou de la palette choisie dans la fenêtre : n'écrivez ni thème ni couleurs dans le
+diagramme. Polaris souligne en **jaune** des couleurs posées à la main (il ne peut plus en
+garantir le contraste), et en **rouge** un réglage `htmlLabels: true`, qui ferait échouer la
+publication. La syntaxe de chaque type de
+diagramme (organigramme, séquence, classes, Gantt…) est décrite dans la
+[documentation officielle de Mermaid](https://mermaid.js.org/intro/syntax-reference.html)
+(en anglais) : copiez-y la partie entre les `----`, Polaris s'occupe du reste.
 
 > **Deux obligations, sans quoi le cours n'est pas publié du tout** — ni les slides, ni les
 > PDF : la dernière version reste en ligne.
-> - **`alt="…"`, le texte alternatif** : ce que le diagramme apprend à qui ne le voit pas. Si
->   le schéma porte beaucoup d'information, décrivez-le aussi dans un paragraphe ou une liste
->   juste à côté : c'est la seule description qui atteint les PDF.
-> - **`target=…`, un nom propre à chaque diagramme** du cours.
+> - **`alt="…"`, un texte alternatif non vide.**
+> - **`target=…`, un nom différent pour chaque diagramme** du cours.
 >
 > Polaris souligne en **rouge** un diagramme auquel il manque l'un ou l'autre. Un diagramme mal
 > écrit, lui, est remplacé dans l'aperçu par un **encadré rouge** qui cite l'erreur.
+
+#### Le texte alternatif : ce que le diagramme apprend
+
+Un apprenant qui ne voit pas l'écran entend le texte alternatif à la place du diagramme : c'est
+**le seul accès qu'il a à son contenu** dans les slides. Il doit donc dire ce que le schéma
+*apprend*, pas ce qu'il *est*.
+
+| À éviter | À écrire |
+|---|---|
+| `alt="Diagramme"` | `alt="Le navigateur envoie la requête au serveur, qui interroge la base puis renvoie la page."` |
+| `alt="Schéma de l'architecture"` | `alt="Trois couches : présentation, métier, données ; chacune n'appelle que la suivante."` |
+
+- **Une ou deux phrases suffisent.** Le titre (`.Titre…`) n'est pas repris : ne comptez pas
+  sur lui pour décrire le schéma.
+- **Les PDF n'ont pas de texte alternatif**, pour aucune image. Si le diagramme porte beaucoup
+  d'information (un processus en dix étapes, un modèle de données), **décrivez-le aussi dans un
+  paragraphe ou une liste juste à côté** : c'est la seule description qui atteint les PDF.
+- **Pas de case « image décorative »** pour un diagramme : un schéma de cours porte toujours
+  une information.
 
 > **Mettez en forme un libellé entier, ou pas du tout.** Un seul mot en gras dans une étiquette
 > (`` "`**Gras** et normal`" ``) superposerait les mots dans les PDF : la publication le refuse.
@@ -521,7 +721,12 @@ texte alternatif de l'animation est écrit avec elle, dans sa chronologie.
 ### Se repérer dans un long cours
 
 - **Le plan du cours**, dans le panneau de gauche, liste vos modules et vos slides. Cliquez
-  sur une entrée : le curseur y va, et l'aperçu suit.
+  sur une entrée : le curseur y va, et l'aperçu suit. Dans l'autre sens, le plan suit votre
+  curseur : la section où vous écrivez est surlignée, avec un trait à gauche.
+- **« Ici », en tête du plan**, rappelle toujours où vous êtes (« Module 3 › Pipeline CI »),
+  même si vous avez fait défiler le plan ailleurs. Cliquez dessus pour y revenir : le plan se
+  replace, votre curseur ne bouge pas. Si la section est dans un module ou un TP que vous avez
+  replié, c'est la ligne du module ou du TP qui porte le trait.
 - **Replier une section** : les petits `▾` dans la marge de gauche de l'éditeur. Replier un
   titre de module masque tout le module.
 
@@ -535,14 +740,32 @@ texte alternatif de l'animation est écrit avec elle, dans sa chronologie.
 > un tableau. Recliquez pour le revoir. Votre choix est retenu d'une session à l'autre, et le
 > cours n'est pas modifié.
 
+### Régler la place de l'aperçu
+
+- **Élargir ou rétrécir l'aperçu** : faites glisser le trait vertical qui sépare la zone
+  d'écriture de l'aperçu. Un **double-clic** sur ce trait revient au partage à parts égales.
+  Au clavier : placez-vous sur le trait avec `Tab`, puis les **flèches gauche et droite**
+  (`Maj` pour aller plus vite) ; `Entrée` revient aux parts égales. La largeur choisie est
+  retenue d'une session à l'autre.
+- **Ouvrir l'aperçu dans sa propre fenêtre** : sous **Affichage**, la quatrième icône (une
+  flèche qui sort d'un cadre). L'aperçu part dans une fenêtre à part, que vous pouvez agrandir
+  ou poser sur un second écran ; la zone d'écriture récupère toute la largeur. Cette fenêtre
+  suit votre curseur, le clic y ramène à la ligne et le plan du cours la fait défiler, comme
+  l'aperçu habituel. Pour le ramener, recliquez sur la même icône ou fermez simplement la
+  fenêtre de l'aperçu. Elle se ferme d'elle-même avec Polaris.
+
 La colonne de droite affiche votre cours **mis en page comme le support publié**, avec la
 charte de votre cursus. Elle se met à jour pendant que vous écrivez, et **suit votre
 curseur** : vous voyez toujours la slide sur laquelle vous travaillez.
 
 Ce que l'aperçu vous montre en plus du texte :
 
-- **les cartes de slide** au format 16/9, celui des tableaux interactifs de l'école : vous
-  voyez tout de suite si une slide est trop chargée ;
+- **les slides telles qu'elles seront projetées** : un écran au format 16/9, celui des
+  tableaux interactifs de l'école, de **hauteur fixe**. Le texte y revient à la ligne au même
+  endroit qu'à la projection, et ce qui ne tient pas sur la slide est **coupé**, comme devant
+  les apprenants — la slide est alors encadrée de rouge, avec la mention « Déborde de la slide :
+  la fin est coupée ». Plus la fenêtre est grande, plus les slides sont grandes, sans que leur
+  contenu ne change de place ;
 - **les notes orateur** sorties de la carte, puisqu'elles ne seront pas projetées ;
 - **le contenu de support** (énoncés et corrigés de TP, déroulés de démo) regroupé en annexe,
   sur fond papier : ce qui ne partira **pas** au diaporama se distingue d'un coup d'œil.
@@ -618,8 +841,10 @@ pas. Chaque ligne du panneau est une **observation**, suivie de **la règle qui 
 vous pouvez juger qu'une règle ne s'applique pas à votre cours. Cliquez sur une observation
 pour aller voir de quoi elle parle ; recliquez pour passer à la suivante.
 
-*(depuis la version 0.17.0)* Les boutons **Diagnostic** et **Images** se voient mieux, et ils
-**s'allument quand leur panneau est ouvert** — un second clic le referme.
+Les boutons **Diagnostic** et **MCO** sont réunis en bas, avec les compteurs, dans la zone
+« qualité du cours ». Ils **s'allument quand leur panneau est ouvert** — un second clic le
+referme. Les images du cours, elles, s'ouvrent depuis le bandeau, par **Images du cours…**, à
+côté d'**Infos du cours…** : elles décrivent le contenu du cours, pas sa qualité.
 
 ### Le rythme du cours, d'un coup d'œil
 
@@ -764,8 +989,11 @@ moment.
   commune. Une personne de l'ingénierie pédagogique la lit, peut vous poser des questions ou
   vous demander des ajustements, puis l'accepte.
 
-Le bouton **✓ Demander la relecture…** est dans le bandeau, entre **Enregistrer** et les
-réglages. Il reste **grisé tant que rien n'est publié** — survolez-le, il vous dit pourquoi.
+Le bouton **Demander la relecture…**, une pastille à contour bleu clair, est dans le bandeau,
+entre **Enregistrer** et les réglages. Son contour reste **en pointillé tant que rien n'est
+publié** — survolez-le, il vous dit pourquoi. Une fois la demande faite, il affiche
+**« Relecture demandée · n° 12 »** : un clic rappelle son adresse, et permet de refaire une
+demande si la précédente a été acceptée ou fermée entre-temps.
 
 Il ouvre une fenêtre qui explique tout cela, puis vous montre **ce qui va partir** : un titre,
 déjà rempli du nom de votre cours, et un espace pour dire en une phrase ce que vous avez fait.
@@ -860,9 +1088,14 @@ les dictionnaires sont embarqués dans Polaris.
 
 ---
 
-## 7. Se faire aider par Copilot
+## 7. Se faire aider par l'IA
 
-Copilot sait faire **trois choses** pour vous, toutes dans le groupe **Copilot** de la barre
+L'IA de Polaris est **Copilot** par défaut : tous les formateurs y ont accès, au moins en
+version gratuite. Vous pouvez la remplacer par **Claude, Mistral ou OpenAI** avec votre propre
+clé (voir « Utiliser une autre IA que Copilot », plus bas) : tout ce qui suit fonctionne alors
+de la même façon, avec l'IA choisie.
+
+Elle sait faire **trois choses** pour vous, toutes dans le groupe **Copilot** de la barre
 d'outils. Il travaille à partir de votre cours : ses propositions lui ressemblent — séparateur,
 rôle de slide, titre, liste à puces.
 
@@ -896,7 +1129,8 @@ désactiver depuis le même écran.
 Placez le curseur là où vous en êtes, puis cliquez sur le bouton **✨** de la barre d'outils
 (ou `Ctrl+K` puis « proposer »).
 
-Un panneau s'ouvre en bas de la fenêtre. Comptez une à deux secondes, puis la proposition
+Un panneau s'ouvre en bas de la fenêtre. Comptez une à deux secondes avec Copilot, quelques
+secondes avec une autre IA (la réponse s'écrit alors sous vos yeux), puis la proposition
 s'affiche **telle qu'elle entrera dans votre fichier**, avec une ligne qui vous dit si elle
 respecte le formalisme ENI.
 
@@ -983,6 +1217,11 @@ cochez **Vérifie le rendu**, une image de l'état final de chaque étape. Ces d
 longues que les autres, et consomment davantage : comptez quelques interactions premium par
 animation.
 
+**La fenêtre « Diagramme… » n'envoie que votre demande, jamais le cours.** Pour une
+retouche, elle y ajoute la proposition précédente de l'assistant — du texte qu'il a lui-même
+écrit. Le code d'un diagramme déjà présent dans le cours n'est jamais envoyé : c'est pourquoi
+l'assistant n'est proposé qu'à la création.
+
 **Avec une autre IA que Copilot, les mêmes règles valent, chez ce fournisseur** — avec deux
 différences, toutes deux à la baisse. Le cours n'est **plus du tout envoyé à Copilot**. Et
 **Proposer la suite** n'envoie plus le cours entier : seulement **le plan** (les titres) et
@@ -1058,8 +1297,13 @@ Si vous n'utilisez pas la souris, ou peu :
 - **La barre d'outils affiche la syntaxe du bouton où vous êtes**, juste en dessous — au
   clavier comme à la souris. C'est l'aide-mémoire AsciiDoc, sans avoir à survoler.
 
+- **« Aperçu » et « Discussion » sont des onglets** : un `Tab` vous y amène, les flèches
+  gauche et droite passent de l'un à l'autre.
+
 Les raccourcis restent : `Ctrl+S` enregistrer, `Ctrl+F` chercher, `Ctrl+H` remplacer,
-`Ctrl+K` la palette, `Ctrl+Espace` l'autocomplétion, `F8` la liste des signalements.
+`Ctrl+B` / `Ctrl+I` / `Ctrl+Alt+C` gras, italique, code,
+`Ctrl+K` la palette, `Ctrl+Espace` l'autocomplétion, `F8` la liste des signalements,
+`Ctrl+Entrée` envoyer un message dans la discussion.
 
 ---
 
@@ -1094,6 +1338,16 @@ Votre compte GitHub n'a pas encore accès aux cours, ou ce n'est pas le bon comp
 présente. **Réglages ⚙ → Compte GitHub → Vérifier** vous dit lequel est utilisé ; donnez son
 nom à l'ingénierie pédagogique pour qu'elle vous ouvre l'accès.
 
+**L'alignement des colonnes d'un tableau n'a aucun effet.**
+Le symbole d'alignement s'écrit **avant** la largeur : `[cols="^1,<2,>3"]` (centré, gauche,
+droite), et non `[cols="1^,2<,3>"]`, qu'AsciiDoc ignore sans rien dire. Polaris souligne
+cette écriture en jaune et propose de la corriger d'un clic. L'alignement vertical se place
+juste après : `^.^2` centre la colonne dans les deux sens.
+
+**Le cours a été téléchargé avec une clé SSH, et la publication échoue.**
+Polaris publie par l'adresse `https://` équivalente, mais votre poste n'a pas de connexion
+`https://` enregistrée. Voir « Vous travaillez avec une clé SSH ? », section 0.
+
 **Polaris refuse de publier sur la version commune.**
 C'est voulu. Le panneau vous propose de créer votre version de travail : acceptez, votre
 travail en cours la suit.
@@ -1101,6 +1355,22 @@ travail en cours la suit.
 **Aucun mot n'est souligné, alors que le correcteur est coché.**
 Ouvrez **Réglages → Confort de lecture** : si le correcteur n'a pas pu démarrer sur ce poste,
 c'est écrit là.
+
+**Un bandeau dit que le cours a été modifié en dehors de Polaris.**
+Vous l'avez modifié dans un autre logiciel (VS Code…) **et** dans Polaris, sur les mêmes
+lignes. Choisissez la version à garder : **Reprendre la version du disque** (ce que vous aviez
+tapé dans Polaris est remplacé ; `Ctrl+Z` le rend) ou **Garder ma version** (le prochain
+enregistrement remplacera celle de l'autre logiciel). Tant que vous n'avez pas choisi,
+**Enregistrer** n'écrit rien : c'est voulu, pour ne rien effacer.
+
+**Un bandeau dit que le cours n'existe plus sur le disque.**
+Le fichier a été supprimé ou renommé en dehors de Polaris. Votre texte est toujours dans
+l'éditeur : **Enregistrer** recrée le fichier.
+
+**L'assistant IA refuse la clé, ou ne répond pas.**
+Ouvrez **Réglages → Assistant IA…** et cliquez sur **Vérifier** : Polaris dit si la clé est
+refusée, si le compte n'a plus de crédit, ou si le service est injoignable. Une clé se
+remplace en en collant une nouvelle ; **Retirer la clé** l'efface du poste.
 
 **Copilot dit que le serveur s'est arrêté.**
 Rouvrez **Réglages → Autocomplétion Copilot** et cliquez sur **Vérifier à nouveau** : le
@@ -1143,6 +1413,11 @@ dernières erreurs en clair, et vous propose deux choses :
 
 Autant le dire :
 
+- **Polaris ne surveille pas le disque en continu.** Ce que vous modifiez dans un autre
+  logiciel apparaît quand vous **revenez** dans la fenêtre de Polaris, pas pendant que vous
+  y êtes.
+- **La discussion ne lit pas votre cours d'elle-même.** C'est voulu : joignez la slide, le
+  module ou le cours dont vous voulez parler.
 - **Pas d'export PDF.** Il est conçu — un polycopié tiré du même fichier, pas une capture du
   diaporama — mais pas encore écrit.
 - **Après une découpe, Polaris ne sait pas dire si les deux slides tiennent.** Le contrôle
