@@ -701,22 +701,47 @@ d'animation**, dans une fenêtre à part.
    nom de ses fichiers — et choisissez sa nature : **2D**, un schéma animé volontairement sobre,
    ou **3D**, des objets réalistes que l'on peut faire tourner à la souris.
 2. **Décrivez ce que vous voulez montrer** dans « Ta demande », puis **Proposer une
-   animation**. Copilot l'écrit, le moteur la vérifie, et elle se joue dans le Studio, étape
-   par étape. Une animation 3D détaillée peut demander plusieurs minutes.
-3. **Retouchez-la** en une phrase (« ralentis l'étape 2, ajoute une flèche de retour »). Cochez
-   **Vérifie le rendu** pour que Copilot regarde le résultat et corrige ce qui ne va pas.
+   animation**. L'assistant IA l'écrit (Copilot, ou celui choisi dans **Réglages → Assistant
+   IA…**), le moteur la vérifie, et elle se joue dans le Studio, étape par étape. Une animation
+   3D détaillée peut demander plusieurs minutes.
+3. **Retouchez-la** en une phrase (« ralentis l'étape 2, ajoute une flèche de retour »). Cliquez
+   sur **Faire vérifier le rendu** pour que l'assistant regarde le résultat et corrige ce qui ne va pas.
 4. **Garder la proposition**, puis **Insérer dans le cours** : les fichiers sont écrits dans
    `assets/animations/`, et une ligne `anim::nom[]` est posée au curseur.
 
 Pour modifier une animation existante, placez le curseur sur sa ligne `anim::` et cliquez de
 nouveau sur **Animation…**.
 
+**Partir d'une animation existante** *(depuis la version 0.26.0)* — pour comparer deux
+situations qui ne diffèrent que sur un point (réplication synchrone, puis asynchrone) : ouvrez
+l'animation d'origine, puis **Créer une variante…**. Le Studio en fait une nouvelle animation,
+au nom proposé (`…-variante`, modifiable), que vous retouchez à la main ou par l'assistant
+(« garde tout, mais le client reçoit l'acquittement avant la copie »). Choisissez ensuite où la
+poser :
+
+- **À la suite** : sous l'animation d'origine, sur la même slide. Deux animations empilées
+  dépassent souvent la hauteur d'une slide : vérifiez l'aperçu.
+- **En colonnes** : côte à côte avec l'animation d'origine, la slide passant en deux colonnes.
+  Chaque animation est deux fois plus petite ; pendant le cours, la flèche ↓ joue toutes les
+  étapes de l'originale, puis celles de la variante. Réservé à une slide standard qui n'est pas
+  déjà en colonnes, et à une animation posée directement dans la slide (hors d'un bloc).
+- **Sur une copie de la slide** : la slide entière est recopiée juste après l'originale, avec
+  la variante à la place de l'animation d'origine ; le curseur se place sur son titre, pour le
+  renommer. Réservé aux slides standards — une démo ou un TP recopié dupliquerait son déroulé
+  ou sa solution dans les PDF.
+
+Si l'animation figure plusieurs fois dans le cours, placez d'abord le curseur de Polaris sur la
+ligne voulue. Les deux animations restent indépendantes : modifier l'une ne change pas l'autre.
+`Ctrl+Z` dans Polaris retire la ligne ou la slide insérée, mais pas les fichiers de la variante.
+
 Dans les slides, chaque étape est un **fragment** : vous avancez à votre rythme, comme dans une
 liste progressive. Dans les PDF, chaque étape devient une **image fixe** de son état final. Le
 texte alternatif de l'animation est écrit avec elle, dans sa chronologie.
 
-> **Sans Copilot, le Studio s'ouvre mais ne génère rien** : activez-le dans **Réglages →
-> Autocomplétion Copilot…**, depuis la fenêtre principale.
+> **Sans assistant IA prêt, le Studio s'ouvre mais ne génère rien** : activez Copilot dans
+> **Réglages → Autocomplétion Copilot…**, ou configurez un autre fournisseur dans **Réglages →
+> Assistant IA…**, depuis la fenêtre principale. Le Studio affiche le nom de l'assistant qui
+> répond.
 
 ### Se repérer dans un long cours
 
